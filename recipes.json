@@ -1,0 +1,203 @@
+{
+  "source": "Recepty podle https://poeqol.com/recipes (snapshot docs/source/poeqol-recipe-extra-2026-12-16.json), ověřeno proti poewiki.net. Názvy položek podle poe.ninja.",
+  "pools": {
+    "unique-rings": { "category": "UniqueAccessory", "baseTypeEndsWith": "Ring" },
+    "prismatic-gems-20q": { "category": "SkillGem", "names": ["Elemental Hit", "Wild Strike"], "gem": { "quality": 20, "corrupted": false } }
+  },
+  "recipes": [
+    {
+      "id": "anima-stone",
+      "result": { "kind": "unique", "name": "The Anima Stone" },
+      "inputs": [
+        { "kind": "unique", "name": "Primordial Might" },
+        { "kind": "unique", "name": "Primordial Harmony" },
+        { "kind": "unique", "name": "Primordial Eminence" }
+      ],
+      "note": "Přidává golema navíc, když se spojí všechny tři Primordial jewely."
+    },
+    {
+      "id": "arborix",
+      "result": { "kind": "unique", "name": "Arborix" },
+      "inputs": [
+        { "kind": "unique", "name": "Grelwood Shank" },
+        { "kind": "unique", "name": "Beltimber Blade" },
+        { "kind": "currency", "name": "Orb of Fusing" }
+      ]
+    },
+    {
+      "id": "camerias-avarice",
+      "result": { "kind": "unique", "name": "Cameria's Avarice" },
+      "inputs": [
+        { "kind": "unique", "name": "Cameria's Maul" },
+        { "kind": "gem", "name": "Ice Bite Support", "level": 1, "quality": 20, "corrupted": false, "sub": "20 % quality" },
+        { "kind": "gem", "name": "Glacial Hammer", "level": 1, "quality": 20, "corrupted": false, "sub": "20 % quality" },
+        { "kind": "gem", "name": "Ice Spear", "level": 1, "quality": 20, "corrupted": false, "sub": "20 % quality" }
+      ]
+    },
+    {
+      "id": "combat-focus-crimson",
+      "result": { "kind": "unique", "name": "Combat Focus", "baseType": "Crimson Jewel" },
+      "inputs": [
+        { "kind": "cheapest", "label": "Prismatic skill gem (20 % q, nekorumpovaný)", "pool": "prismatic-gems-20q", "qty": 1 },
+        { "kind": "manual", "id": "ruby-ring-magic", "label": "Ruby Ring (magic)", "default": 1 },
+        { "kind": "manual", "id": "topaz-ring-magic", "label": "Topaz Ring (magic)", "default": 1 }
+      ],
+      "note": "Ruby + Topaz → Crimson (blokuje cold)."
+    },
+    {
+      "id": "combat-focus-viridian",
+      "result": { "kind": "unique", "name": "Combat Focus", "baseType": "Viridian Jewel" },
+      "inputs": [
+        { "kind": "cheapest", "label": "Prismatic skill gem (20 % q, nekorumpovaný)", "pool": "prismatic-gems-20q", "qty": 1 },
+        { "kind": "manual", "id": "ruby-ring-magic-2", "label": "Ruby Ring (magic)", "default": 1 },
+        { "kind": "manual", "id": "sapphire-ring-magic", "label": "Sapphire Ring (magic)", "default": 1 }
+      ],
+      "note": "Ruby + Sapphire → Viridian (blokuje lightning)."
+    },
+    {
+      "id": "combat-focus-cobalt",
+      "result": { "kind": "unique", "name": "Combat Focus", "baseType": "Cobalt Jewel" },
+      "inputs": [
+        { "kind": "cheapest", "label": "Prismatic skill gem (20 % q, nekorumpovaný)", "pool": "prismatic-gems-20q", "qty": 1 },
+        { "kind": "manual", "id": "sapphire-ring-magic-2", "label": "Sapphire Ring (magic)", "default": 1 },
+        { "kind": "manual", "id": "topaz-ring-magic-2", "label": "Topaz Ring (magic)", "default": 1 }
+      ],
+      "note": "Sapphire + Topaz → Cobalt (blokuje fire)."
+    },
+    {
+      "id": "duskdawn",
+      "result": { "kind": "unique", "name": "Duskdawn" },
+      "inputs": [
+        { "kind": "unique", "name": "Shade of Solaris" },
+        { "kind": "unique", "name": "Light of Lunaris" },
+        { "kind": "currency", "name": "Orb of Fusing" }
+      ],
+      "note": "Corrupted itemy nejdou použít."
+    },
+    {
+      "id": "goddess-scorned",
+      "result": { "kind": "unique", "name": "The Goddess Scorned" },
+      "inputs": [
+        { "kind": "unique", "name": "The Goddess Bound", "sub": "20 % quality" },
+        { "kind": "manual", "id": "elegant-sword-20q", "label": "Elegant Sword (bílý, 20 % q)", "default": 3 },
+        { "kind": "manual", "id": "chance-to-ignite-gem", "label": "Chance to Ignite (gem, ≥1 % q)", "default": 1 },
+        { "kind": "currency", "name": "Orb of Fusing" }
+      ],
+      "note": "The Goddess Bound a Elegant Sword musí sedět v počtu, barvě i linkování socketů. Chance to Ignite poe.ninja nevede."
+    },
+    {
+      "id": "hyrris-bite",
+      "result": { "kind": "unique", "name": "Hyrri's Bite" },
+      "inputs": [
+        { "kind": "manual", "id": "sharktooth-quiver-white", "label": "Sharktooth Arrow Quiver (bílý)", "default": 1 },
+        { "kind": "manual", "id": "onyx-amulet-rare", "label": "Onyx Amulet (rare)", "default": 2 },
+        { "kind": "gem", "name": "Rain of Arrows", "level": 1, "quality": 20, "corrupted": false, "sub": "≥1 % quality" },
+        { "kind": "currency", "name": "Orb of Chance" }
+      ]
+    },
+    {
+      "id": "kingmaker",
+      "result": { "kind": "unique", "name": "Kingmaker" },
+      "inputs": [
+        { "kind": "unique", "name": "Soul Taker" },
+        { "kind": "unique", "name": "Heartbreaker" },
+        { "kind": "currency", "name": "Orb of Fusing" }
+      ],
+      "note": "Corrupted itemy nejdou použít. Společný influence se přenese."
+    },
+    {
+      "id": "loreweave",
+      "result": { "kind": "unique", "name": "Loreweave" },
+      "inputs": [
+        { "kind": "cheapest", "label": "Libovolný unique prsten", "pool": "unique-rings", "qty": 60 }
+      ],
+      "note": "60 unique prstenů (i corrupted). Když všech 60 sdílí influence, výsledek ho má taky."
+    },
+    {
+      "id": "lost-unity",
+      "result": { "kind": "unique", "name": "Lost Unity" },
+      "inputs": [
+        { "kind": "unique", "name": "The Will of Xoph" },
+        { "kind": "unique", "name": "The Will of Tul" },
+        { "kind": "unique", "name": "The Will of Esh" },
+        { "kind": "unique", "name": "The Will of Uul-Netol" },
+        { "kind": "unique", "name": "The Sundered Will" }
+      ]
+    },
+    {
+      "id": "magna-eclipsis",
+      "result": { "kind": "unique", "name": "Magna Eclipsis" },
+      "inputs": [
+        { "kind": "unique", "name": "Invictus Solaris" },
+        { "kind": "unique", "name": "Vix Lunaris" },
+        { "kind": "currency", "name": "Orb of Fusing" }
+      ]
+    },
+    {
+      "id": "the-retch",
+      "result": { "kind": "unique", "name": "The Retch" },
+      "inputs": [
+        { "kind": "unique", "name": "Feastbind" },
+        { "kind": "unique", "name": "Faminebind" },
+        { "kind": "currency", "name": "Orb of Fusing" }
+      ],
+      "note": "Corrupted itemy nejdou použít."
+    },
+    {
+      "id": "star-of-wraeclast",
+      "result": { "kind": "unique", "name": "Star of Wraeclast" },
+      "inputs": [
+        { "kind": "manual", "id": "ruby-ring-unique", "label": "Ruby Ring (unique, nekorumpovaný)", "default": 1 },
+        { "kind": "manual", "id": "onyx-amulet-any", "label": "Onyx Amulet (libovolná rarita)", "default": 1 },
+        { "kind": "gem", "name": "Lightning Warp", "level": 20, "quality": 0, "corrupted": true, "sub": "level 20, corrupted" }
+      ],
+      "note": "Vaal Lightning Warp nefunguje. Výsledek poe.ninja nevede."
+    },
+    {
+      "id": "the-taming",
+      "result": { "kind": "unique", "name": "The Taming" },
+      "inputs": [
+        { "kind": "unique", "name": "Berek's Respite" },
+        { "kind": "unique", "name": "Berek's Pass" },
+        { "kind": "unique", "name": "Berek's Grip" }
+      ],
+      "note": "Alternate-art nebo influence Berekových prstenů se přenese."
+    },
+    {
+      "id": "vinktar-square",
+      "result": { "kind": "unique", "name": "The Vinktar Square" },
+      "inputs": [
+        { "kind": "unique", "name": "Agnerod North" },
+        { "kind": "unique", "name": "Agnerod South" },
+        { "kind": "unique", "name": "Agnerod East" },
+        { "kind": "unique", "name": "Agnerod West" }
+      ],
+      "note": "Tier mapy odpovídá nejnižšímu item levelu vstupů (T10–T16); poe.ninja nacení T10."
+    },
+    {
+      "id": "bitterdream",
+      "result": { "kind": "unique", "name": "Bitterdream" },
+      "inputs": [
+        { "kind": "gem", "name": "Bonechill Support", "level": 1, "quality": 0, "corrupted": false, "sub": "level 1" },
+        { "kind": "gem", "name": "Hypothermia Support", "level": 1, "quality": 0, "corrupted": false, "sub": "level 1" },
+        { "kind": "gem", "name": "Ice Bite Support", "level": 1, "quality": 0, "corrupted": false, "sub": "level 1" },
+        { "kind": "gem", "name": "Cold Penetration Support", "level": 1, "quality": 0, "corrupted": false, "sub": "level 1" },
+        { "kind": "gem", "name": "Added Cold Damage Support", "level": 10, "quality": 0, "corrupted": false, "sub": "level 10" },
+        { "kind": "gem", "name": "Inspiration Support", "level": 1, "quality": 0, "corrupted": false, "sub": "level 1" }
+      ]
+    },
+    {
+      "id": "replica-bitterdream",
+      "result": { "kind": "unique", "name": "Replica Bitterdream" },
+      "inputs": [
+        { "kind": "gem", "name": "Fire Penetration Support", "level": 1, "quality": 0, "corrupted": false, "sub": "level 1 (nebo Cold/Lightning Penetration)" },
+        { "kind": "gem", "name": "Innervate Support", "level": 10, "quality": 0, "corrupted": false, "sub": "level 10" },
+        { "kind": "gem", "name": "Ice Bite Support", "level": 10, "quality": 0, "corrupted": false, "sub": "level 10" },
+        { "kind": "gem", "name": "Immolate Support", "level": 10, "quality": 0, "corrupted": false, "sub": "level 10" },
+        { "kind": "gem", "name": "Unbound Ailments Support", "level": 1, "quality": 0, "corrupted": false, "sub": "level 1" },
+        { "kind": "gem", "name": "Unleash Support", "level": 1, "quality": 0, "corrupted": false, "sub": "level 1" }
+      ],
+      "note": "Penetration gem je náhodně 1 ze 3 (Fire/Cold/Lightning); počítá se Fire."
+    }
+  ]
+}
