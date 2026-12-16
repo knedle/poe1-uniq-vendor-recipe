@@ -4,7 +4,7 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const UA = 'poe1-uniq/1.0';
+const UA = 'poe1-uniq/1.0 (https://poe1-uniq-vendor-recipe.onrender.com/)';
 const ITEM_TYPES = ['UniqueWeapon', 'UniqueArmour', 'UniqueAccessory', 'UniqueFlask', 'UniqueJewel', 'UniqueMap', 'SkillGem'];
 const BASE = 'https://poe.ninja/poe1/api/economy/stash/current';
 

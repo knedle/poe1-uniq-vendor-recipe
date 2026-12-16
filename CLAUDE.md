@@ -22,11 +22,12 @@ Spec a plán: `docs/superpowers/`.
 - Unique: nejlevnější varianta bez linků, ne Foulborn. Gem: přesná varianta, jinak nejlevnější s vyšším levelem/kvalitou (`approx`).
 - Spolehlivost: ≥ 20 nabídek zelená, 5–19 oranžová, jinak červená (i když nabídek < potřebné množství).
 - Nenaceněný vstup se nikdy nepočítá jako 0 → recept „neúplný“.
-- User-Agent ven: `poe1-uniq/1.0` — žádné osobní údaje.
+- User-Agent ven: `poe1-uniq/1.0 (https://poe1-uniq-vendor-recipe.onrender.com/)` — žádné osobní údaje.
 
 ## Aktualizace receptů
 Uprav `recipes.json`; `test/recipes.test.js` ověří, že názvy existují ve fixtures
 (`test/fixtures`, obnov přes `scripts/probe-ninja.js <liga> <dir>` + `scripts/trim-fixtures.js`).
 
 ## Nasazení
+Live: https://poe1-uniq-vendor-recipe.onrender.com/ — Render, auto-deploy z `main` repa `github.com/knedle/poe1-uniq-vendor-recipe`.
 Render (dočasný disk — cache nepřežije redeploy/uspání; první návštěva po probuzení stahuje znovu).
