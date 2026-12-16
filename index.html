@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>POE unique recepty — ekonomika</title>
+  <title>POE1 unique recepty — ekonomika</title>
   <link rel="icon" href="/CurrencyRerollRare.png">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -16,6 +16,12 @@
     .header-top { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
     header h1 { font-size: 1.6rem; color: #7a3010; text-shadow: 0 1px 0 #fffdf5; white-space: nowrap; }
     header h1 span { color: #1a0e04; }
+    .site-links { margin-left: auto; display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .site-link {
+      color: #7a3010; font-size: 0.85rem; text-decoration: none; border: 1px solid #c8a870; background: #ede5d0;
+      padding: 0.35rem 0.8rem; border-radius: 4px; white-space: nowrap; transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .site-link:hover { border-color: #7a3010; color: #1a0e04; background: #e0d4b8; }
     .sub { font-size: 0.85rem; color: #6a5030; }
     .sub a { color: #7a3010; }
     .controls { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
@@ -82,8 +88,14 @@
 <body>
 <header>
   <div class="header-top">
-    <h1>POE <span>unique recepty</span></h1>
+    <h1>POE1 <span>unique recepty</span></h1>
     <div class="sub">Vyplatí se nakoupit vstupy, slepit u vendora a prodat výsledek? Ceny z <a href="https://poe.ninja" target="_blank" rel="noopener">poe.ninja</a>, recepty z <a href="https://poeqol.com/recipes" target="_blank" rel="noopener">poeqol.com</a>.</div>
+    <nav class="site-links" aria-label="Další PoE1 stránky">
+      <a class="site-link" href="https://poe1-heist-replica-prices.onrender.com/" target="_blank" rel="noopener">Heist prices ↗</a>
+      <a class="site-link" href="https://poe-dust.onrender.com/" target="_blank" rel="noopener">Dust prices ↗</a>
+      <a class="site-link" href="https://knedle.github.io/poe-heist/" target="_blank" rel="noopener">Brooch helper ↗</a>
+      <a class="site-link" href="https://knedle.github.io/poe1-debuff/" target="_blank" rel="noopener">Debuff icons ↗</a>
+    </nav>
   </div>
   <div class="controls">
     <label>Liga <input type="text" id="league" placeholder="liga"></label>
