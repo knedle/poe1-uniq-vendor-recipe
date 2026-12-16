@@ -151,6 +151,8 @@ const fmt = v => {
   const a = Math.abs(v);
   return (a >= 100 ? Math.round(v).toLocaleString('cs-CZ') : a >= 10 ? v.toFixed(1) : v.toFixed(2)) + 'c';
 };
+// Price in chaos, plus divines when it is worth at least one divine.
+const fmtP = v => { const d = payload && Calc.divLabel(v, payload.data.divine); return d ? `${fmt(v)} · ${d}` : fmt(v); };
 const fmtDiv = v => v == null ? '' : `${v >= 0 ? '+' : ''}${v.toFixed(2)} div`;
 
 function ninjaUrl(p) {
@@ -173,7 +175,7 @@ function inputRow(p, ref) {
     });
     price = el('span', { class: 'pr' }, input, 'c ', badge('b-manual', 'ručně'));
   } else {
-    price = el('span', { class: 'pr' }, p.qty > 1 && p.unit != null ? `${fmt(p.total)} (${fmt(p.unit)}/ks)` : fmt(p.total));
+    price = el('span', { class: 'pr' }, p.qty > 1 && p.unit != null ? `${fmtP(p.total)} (${fmt(p.unit)}/ks)` : fmtP(p.total));
   }
   const flags = p.flags.map(f => badge(f === 'missing' || f === 'short' ? 'b-red' : 'b-info', FLAG_TEXT[f] || f));
   return el('div', { class: 'inp' },
@@ -199,12 +201,12 @@ function card(recipe, ev) {
       r.icon ? el('img', { src: r.icon, alt: '' }) : null,
       el('div', { class: 'ttl' },
         el('div', { class: 'res-name', title }, url ? el('a', { href: url, target: '_blank', rel: 'noopener' }, title) : title),
-        el('div', { class: 'res-price' }, `prodej ${fmt(r.total)}`, r.listings != null ? ` · ${r.listings.toLocaleString('cs-CZ')} nab.` : '',
+        el('div', { class: 'res-price' }, `prodej ${fmtP(r.total)}`, r.listings != null ? ` · ${r.listings.toLocaleString('cs-CZ')} nab.` : '',
           r.flags.map(f => badge(f === 'missing' || f === 'short' ? 'b-red' : 'b-info', FLAG_TEXT[f] || f)),
           badge(`b-${ev.tier}`, TIER_TEXT[ev.tier]), ev.hasManual ? badge('b-manual', 'ručně') : null)),
       profit),
     el('div', { class: 'inputs' }, ev.inputs.map((p, i) => inputRow(p, recipe.inputs[i]))),
-    el('div', { class: 'cost' }, `vstupy celkem ${fmt(ev.cost)}`),
+    el('div', { class: 'cost' }, `vstupy celkem ${fmtP(ev.cost)}`),
     recipe.note ? el('div', { class: 'note' }, recipe.note) : null);
 }
 

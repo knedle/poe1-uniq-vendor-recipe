@@ -131,3 +131,12 @@ test('withinBudget', () => {
   assert.strictEqual(Calc.withinBudget({ cost: null }, 1000), false);
   assert.strictEqual(Calc.withinBudget({ cost: null }, null), true);
 });
+
+test('divLabel shows divines only from one divine up', () => {
+  assert.strictEqual(Calc.divLabel(3674, 245), '15.0 div');
+  assert.strictEqual(Calc.divLabel(245, 245), '1.0 div');
+  assert.strictEqual(Calc.divLabel(244.9, 245), null);
+  assert.strictEqual(Calc.divLabel(null, 245), null);
+  assert.strictEqual(Calc.divLabel(5000, null), null);
+  assert.strictEqual(Calc.divLabel(-500, 250), null);
+});
