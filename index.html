@@ -26,6 +26,7 @@
     }
     input[type="text"] { width: 170px; }
     input[type="number"] { width: 90px; }
+    #budget { width: 110px; }
     input:focus, select:focus { border-color: #7a3010; }
     #loadBtn {
       background: linear-gradient(180deg, #c87830 0%, #7a3010 100%); border: 1px solid #7a3010; color: #fffdf5;
@@ -36,38 +37,45 @@
     #status { font-size: 0.85rem; color: #6a5030; }
     #banner { display: none; margin: 1rem 2rem 0; padding: 0.6rem 1rem; border-radius: 4px; background: #fff3c4; border: 1px solid #d8b440; font-size: 0.88rem; }
     #banner.error { background: #fbe0d8; border-color: #c05030; }
-    main { padding: 1.25rem 2rem 3rem; display: flex; flex-direction: column; gap: 0.9rem; }
-    .empty { color: #6a5030; padding: 2rem 0; text-align: center; }
-    .card { background: #fffdf5; border: 1px solid #d8c8a0; border-left: 5px solid #c8a870; border-radius: 6px; padding: 0.85rem 1rem; }
+    main {
+      padding: 1rem 1.25rem 2rem; display: grid; gap: 0.75rem; align-items: start;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (max-width: 1300px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } }
+    .empty { grid-column: 1 / -1; color: #6a5030; padding: 2rem 0; text-align: center; }
+    .card { background: #fffdf5; border: 1px solid #d8c8a0; border-left: 4px solid #c8a870; border-radius: 6px; padding: 0.55rem 0.7rem; min-width: 0; }
     .card.t-green { border-left-color: #3a8a3a; }
     .card.t-orange { border-left-color: #d08020; }
     .card.t-red { border-left-color: #b03020; }
-    .card-head { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
-    .card-head img { width: 40px; height: 40px; object-fit: contain; }
-    .res-name { font-weight: 600; font-size: 1.05rem; color: #7a3010; }
+    .card-head { display: flex; align-items: center; gap: 0.5rem; }
+    .card-head img { width: 32px; height: 32px; object-fit: contain; flex: none; }
+    .card-head .ttl { min-width: 0; flex: 1; }
+    .res-name { font-weight: 600; font-size: 0.95rem; color: #7a3010; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .res-name a { color: inherit; text-decoration: none; }
     .res-name a:hover { text-decoration: underline; }
-    .res-price { font-size: 0.9rem; color: #3a2a10; }
-    .profit { margin-left: auto; font-size: 1.15rem; font-weight: 700; text-align: right; }
-    .profit .div { display: block; font-size: 0.78rem; font-weight: 400; color: #6a5030; }
-    .pos { color: #2a7a2a; } .neg { color: #b03020; } .na { color: #8a7a60; font-size: 0.95rem; }
-    .badge { display: inline-block; font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 3px; margin-left: 0.3rem; white-space: nowrap; vertical-align: middle; }
+    .res-price { font-size: 0.78rem; color: #3a2a10; }
+    .profit { font-size: 1.05rem; font-weight: 700; text-align: right; white-space: nowrap; flex: none; }
+    .profit .div { display: block; font-size: 0.72rem; font-weight: 400; color: #6a5030; }
+    .pos { color: #2a7a2a; } .neg { color: #b03020; } .na { color: #8a7a60; font-size: 0.9rem; }
+    .badge { display: inline-block; font-size: 0.66rem; padding: 0.05rem 0.35rem; border-radius: 3px; margin-left: 0.25rem; white-space: nowrap; vertical-align: middle; }
     .b-green { background: #d6efd6; color: #1f5f1f; }
     .b-orange { background: #fbe3c0; color: #7a4a00; }
     .b-red { background: #f6d0c8; color: #8a2010; }
     .b-manual { background: #dfe4f6; color: #2a3a7a; }
     .b-info { background: #eee6d4; color: #5a4a2a; }
-    .inputs { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.88rem; }
-    .inp { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding-left: 52px; }
-    .inp img { width: 22px; height: 22px; object-fit: contain; }
-    .inp .qty { color: #6a5030; min-width: 2.2rem; text-align: right; }
+    .inputs { margin-top: 0.4rem; border-top: 1px dashed #e0d4b8; padding-top: 0.3rem; display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.8rem; }
+    .inp { display: flex; align-items: center; gap: 0.3rem; min-width: 0; }
+    .inp img { width: 18px; height: 18px; object-fit: contain; flex: none; }
+    .inp .qty { color: #6a5030; flex: none; min-width: 1.6rem; text-align: right; }
+    .inp .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .inp .nm a { color: #1a0e04; }
-    .inp .sb { color: #8a7a60; font-size: 0.8rem; }
-    .inp .pr { margin-left: auto; white-space: nowrap; }
-    .inp .ls { color: #8a7a60; font-size: 0.8rem; min-width: 5.5rem; text-align: right; }
-    .inp input[type="number"] { width: 70px; padding: 0.15rem 0.4rem; font-size: 0.85rem; }
-    .cost { padding-left: 52px; margin-top: 0.3rem; font-size: 0.85rem; color: #6a5030; }
-    .note { padding-left: 52px; margin-top: 0.4rem; font-size: 0.82rem; color: #6a5030; font-style: italic; }
+    .inp .sb { color: #8a7a60; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .inp .pr { margin-left: auto; white-space: nowrap; flex: none; }
+    .inp .ls { color: #8a7a60; font-size: 0.72rem; flex: none; min-width: 3.6rem; text-align: right; }
+    .inp input[type="number"] { width: 52px; padding: 0.05rem 0.3rem; font-size: 0.78rem; }
+    .cost { margin-top: 0.25rem; font-size: 0.75rem; color: #6a5030; text-align: right; }
+    .note { margin-top: 0.2rem; font-size: 0.72rem; color: #8a7a60; font-style: italic; }
     .legend { font-size: 0.8rem; color: #6a5030; }
   </style>
 </head>
@@ -171,11 +179,11 @@ function inputRow(p, ref) {
   return el('div', { class: 'inp' },
     el('span', { class: 'qty' }, `${p.qty}×`),
     p.icon ? el('img', { src: p.icon, alt: '', loading: 'lazy' }) : null,
-    el('span', { class: 'nm' }, name),
+    el('span', { class: 'nm', title: ref.sub ? `${p.label} — ${ref.sub}` : p.label }, name),
     ref.sub ? el('span', { class: 'sb' }, ref.sub) : null,
     flags,
     price,
-    el('span', { class: 'ls' }, p.manual ? '' : p.listings == null ? '' : `${p.listings.toLocaleString('cs-CZ')} nab.`),
+    el('span', { class: 'ls' }, p.manual ? '' : p.listings == null ? '' : `${p.listings.toLocaleString('cs-CZ')} n.`),
   );
 }
 
@@ -189,14 +197,14 @@ function card(recipe, ev) {
   return el('article', { class: `card t-${ev.tier}` },
     el('div', { class: 'card-head' },
       r.icon ? el('img', { src: r.icon, alt: '' }) : null,
-      el('div', {},
-        el('div', { class: 'res-name' }, url ? el('a', { href: url, target: '_blank', rel: 'noopener' }, title) : title),
+      el('div', { class: 'ttl' },
+        el('div', { class: 'res-name', title }, url ? el('a', { href: url, target: '_blank', rel: 'noopener' }, title) : title),
         el('div', { class: 'res-price' }, `prodej ${fmt(r.total)}`, r.listings != null ? ` · ${r.listings.toLocaleString('cs-CZ')} nab.` : '',
-          r.flags.map(f => badge(f === 'missing' || f === 'short' ? 'b-red' : 'b-info', FLAG_TEXT[f] || f)))),
-      el('div', {}, badge(`b-${ev.tier}`, TIER_TEXT[ev.tier]), ev.hasManual ? badge('b-manual', 'ručně') : null),
+          r.flags.map(f => badge(f === 'missing' || f === 'short' ? 'b-red' : 'b-info', FLAG_TEXT[f] || f)),
+          badge(`b-${ev.tier}`, TIER_TEXT[ev.tier]), ev.hasManual ? badge('b-manual', 'ručně') : null)),
       profit),
     el('div', { class: 'inputs' }, ev.inputs.map((p, i) => inputRow(p, recipe.inputs[i]))),
-    el('div', { class: 'cost' }, `nákup vstupů celkem ${fmt(ev.cost)}`),
+    el('div', { class: 'cost' }, `vstupy celkem ${fmt(ev.cost)}`),
     recipe.note ? el('div', { class: 'note' }, recipe.note) : null);
 }
 
