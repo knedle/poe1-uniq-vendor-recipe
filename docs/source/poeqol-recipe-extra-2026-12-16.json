@@ -1,0 +1,194 @@
+{
+  "_comment": "Unique-item and extended gem vendor recipes for /recipes. Verified against poewiki.net. Item icons resolved by name via scripts/update-recipe-icons.mjs (poe.watch) into static/recipe-icons/<slug>.png. cur = currency key (static/currency). c = rarity color: u unique, g gem, n normal, m magic, r rare, c currency.",
+  "uniques": [
+    {
+      "result": "The Anima Stone", "rcls": "u",
+      "ing": [
+        {"n": "Primordial Might", "c": "u"},
+        {"n": "Primordial Harmony", "c": "u"},
+        {"n": "Primordial Eminence", "c": "u"}
+      ],
+      "note": "Grants an extra Golem when all three Primordial jewels are combined."
+    },
+    {
+      "result": "Arborix", "rcls": "u",
+      "ing": [
+        {"n": "Grelwood Shank", "c": "u"},
+        {"n": "Beltimber Blade", "c": "u"},
+        {"n": "Orb of Fusing", "c": "c", "cur": "fusing"}
+      ]
+    },
+    {
+      "result": "Cameria's Avarice", "rcls": "u",
+      "ing": [
+        {"n": "Cameria's Maul", "c": "u"},
+        {"n": "Ice Bite Support", "c": "g", "sub": "20% quality"},
+        {"n": "Glacial Hammer", "c": "g", "sub": "20% quality"},
+        {"n": "Ice Spear", "c": "g", "sub": "20% quality"}
+      ]
+    },
+    {
+      "result": "Combat Focus", "rcls": "u",
+      "ing": [
+        {"n": "Prismatic-tag skill gem", "c": "g", "sub": "uncorrupted, 20% quality"},
+        {"n": "Two of: Ruby / Sapphire / Topaz Ring", "c": "m"}
+      ],
+      "note": "The jewel blocks the element of the ring NOT used: Ruby+Sapphire → Viridian (blocks lightning), Ruby+Topaz → Crimson (blocks cold), Sapphire+Topaz → Cobalt (blocks fire)."
+    },
+    {
+      "result": "Duskdawn", "rcls": "u",
+      "ing": [
+        {"n": "Shade of Solaris", "c": "u"},
+        {"n": "Light of Lunaris", "c": "u"},
+        {"n": "Orb of Fusing", "c": "c", "cur": "fusing"}
+      ],
+      "note": "Corrupted items cannot be used."
+    },
+    {
+      "result": "The Goddess Scorned", "rcls": "u",
+      "ing": [
+        {"n": "The Goddess Bound", "c": "u", "sub": "20% quality"},
+        {"n": "Elegant Sword", "c": "n", "sub": "20% quality, not unique"},
+        {"n": "Chance to Ignite", "c": "g", "sub": "≥1% quality"},
+        {"n": "Orb of Fusing", "c": "c", "cur": "fusing"}
+      ],
+      "note": "The Goddess Bound and the Elegant Sword must match exactly in socket number, colour and links."
+    },
+    {
+      "result": "Hyrri's Bite", "rcls": "u",
+      "ing": [
+        {"n": "Sharktooth Arrow Quiver", "c": "n", "sub": "white"},
+        {"n": "Onyx Amulet", "c": "r", "sub": "rare"},
+        {"n": "Rain of Arrows", "c": "g", "sub": "≥1% quality"},
+        {"n": "Orb of Chance", "c": "c", "cur": "chance"}
+      ]
+    },
+    {
+      "result": "Kingmaker", "rcls": "u",
+      "ing": [
+        {"n": "Soul Taker", "c": "u"},
+        {"n": "Heartbreaker", "c": "u"},
+        {"n": "Orb of Fusing", "c": "c", "cur": "fusing"}
+      ],
+      "note": "Corrupted items cannot be used. Shared influence carries to the result."
+    },
+    {
+      "result": "Loreweave", "rcls": "u",
+      "ing": [
+        {"n": "Unique ring", "c": "u", "sub": "×60 (any, corrupted allowed)"}
+      ],
+      "note": "60 unique rings. If all 60 share an influence type, the result keeps it."
+    },
+    {
+      "result": "Lost Unity", "rcls": "u",
+      "ing": [
+        {"n": "The Will of Xoph", "c": "u"},
+        {"n": "The Will of Tul", "c": "u"},
+        {"n": "The Will of Esh", "c": "u"},
+        {"n": "The Will of Uul-Netol", "c": "u"},
+        {"n": "The Sundered Will", "c": "u"}
+      ]
+    },
+    {
+      "result": "Magna Eclipsis", "rcls": "u",
+      "ing": [
+        {"n": "Invictus Solaris", "c": "u"},
+        {"n": "Vix Lunaris", "c": "u"},
+        {"n": "Orb of Fusing", "c": "c", "cur": "fusing"}
+      ]
+    },
+    {
+      "result": "The Retch", "rcls": "u",
+      "ing": [
+        {"n": "Feastbind", "c": "u"},
+        {"n": "Faminebind", "c": "u"},
+        {"n": "Orb of Fusing", "c": "c", "cur": "fusing"}
+      ],
+      "note": "Corrupted items cannot be used."
+    },
+    {
+      "result": "Star of Wraeclast", "rcls": "u",
+      "ing": [
+        {"n": "Ruby Ring", "c": "u", "sub": "unique, uncorrupted"},
+        {"n": "Onyx Amulet", "c": "n", "sub": "any rarity"},
+        {"n": "Lightning Warp", "c": "g", "sub": "level 20, corrupted"}
+      ],
+      "note": "Vaal Lightning Warp will not work."
+    },
+    {
+      "result": "The Taming", "rcls": "u",
+      "ing": [
+        {"n": "Berek's Respite", "c": "u"},
+        {"n": "Berek's Pass", "c": "u"},
+        {"n": "Berek's Grip", "c": "u"}
+      ],
+      "note": "Alternate-art or shared-influence Berek rings carry through to the result."
+    },
+    {
+      "result": "The Vinktar Square", "rcls": "u",
+      "ing": [
+        {"n": "Agnerod North", "c": "u"},
+        {"n": "Agnerod South", "c": "u"},
+        {"n": "Agnerod East", "c": "u"},
+        {"n": "Agnerod West", "c": "u"}
+      ],
+      "note": "Map tier matches the lowest item level used (min T10, max T16)."
+    }
+  ],
+  "gems": [
+    {
+      "result": "Block Chance Reduction Support", "rcls": "g",
+      "ing": [
+        {"n": "Dexterity shield", "c": "n", "sub": "≥20% quality"},
+        {"n": "Puncture", "c": "g"}
+      ],
+      "note": "One of the few ways to obtain this support gem."
+    },
+    {
+      "result": "Mirror Arrow", "rcls": "g",
+      "ing": [
+        {"n": "Blink Arrow", "c": "g"},
+        {"n": "Orb of Alteration", "c": "c", "cur": "alteration"}
+      ]
+    },
+    {
+      "result": "Blink Arrow", "rcls": "g",
+      "ing": [
+        {"n": "Mirror Arrow", "c": "g"},
+        {"n": "Orb of Alteration", "c": "c", "cur": "alteration"}
+      ],
+      "note": "The two swap into each other."
+    },
+    {
+      "result": "Bitterdream", "rcls": "u",
+      "ing": [
+        {"n": "Bonechill Support", "c": "g", "sub": "level 1"},
+        {"n": "Hypothermia Support", "c": "g", "sub": "level 1"},
+        {"n": "Ice Bite Support", "c": "g", "sub": "level 1"},
+        {"n": "Cold Penetration Support", "c": "g", "sub": "level 1"},
+        {"n": "Added Cold Damage Support", "c": "g", "sub": "level 10"},
+        {"n": "Inspiration Support", "c": "g", "sub": "level 1"}
+      ],
+      "note": "A cheap way to get the unique Bitterdream sceptre."
+    },
+    {
+      "result": "Replica Bitterdream", "rcls": "u",
+      "ing": [
+        {"n": "Fire / Cold / Lightning Penetration Support", "c": "g", "sub": "level 1, random 1 of 3"},
+        {"n": "Innervate Support", "c": "g", "sub": "level 10"},
+        {"n": "Ice Bite Support", "c": "g", "sub": "level 10"},
+        {"n": "Immolate Support", "c": "g", "sub": "level 10"},
+        {"n": "Unbound Ailments Support", "c": "g", "sub": "level 1"},
+        {"n": "Unleash Support", "c": "g", "sub": "level 1"}
+      ],
+      "note": "Replica Bitterdream returns Unleash Support when vendored (not Inspiration)."
+    },
+    {
+      "result": "Consumed support gems (max level, 0% quality)", "rcls": "g", "noimg": true,
+      "ing": [
+        {"n": "The Hungry Loop", "c": "u", "sub": "with consumed gems"}
+      ],
+      "note": "Vendoring a Hungry Loop that has consumed support gems returns them at maximum level."
+    }
+  ]
+}
