@@ -133,3 +133,24 @@ test('fetchRawLeague partial failure', async () => {
   assert.ok(raw.currency.lines.length > 0);
   assert.ok(calls.every(u => u.includes('league=Hardcore%20Covens')));
 });
+
+test('fetchJsonHttps rejects when the connection drops mid-body', async () => {
+  const http = require('http');
+  const { fetchJsonHttps } = require('../lib/ninja.js');
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.write('{"lines":[');
+    setTimeout(() => res.socket.destroy(), 20);
+  });
+  await new Promise(r => server.listen(0, r));
+  try {
+    const url = `http://127.0.0.1:${server.address().port}/x`;
+    const outcome = await Promise.race([
+      fetchJsonHttps(url).then(() => 'resolved', () => 'rejected'),
+      new Promise(r => setTimeout(() => r('hung'), 1500)),
+    ]);
+    assert.strictEqual(outcome, 'rejected');
+  } finally {
+    server.close();
+  }
+});

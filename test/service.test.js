@@ -101,3 +101,17 @@ test('cacheStatus without cache', () => {
   const { service } = setup();
   assert.deepStrictEqual(service.cacheStatus('Nope'), { fresh: false, timestamp: null });
 });
+
+test('partial-failure payload expires after ERROR_TTL', async () => {
+  const { ERROR_TTL } = require('../lib/service.js');
+  assert.strictEqual(ERROR_TTL, 5 * 60 * 1000);
+  let down = true;
+  const { service, counts, advance } = setup({ fail: t => down && t === 'SkillGem' });
+  await service.getPrices('L');
+  advance(ERROR_TTL + 1);
+  assert.strictEqual(service.cacheStatus('L').fresh, false);
+  down = false;
+  const p = await service.getPrices('L');
+  assert.strictEqual(counts.UniqueWeapon, 2);
+  assert.deepStrictEqual(p.errors, []);
+});

@@ -84,6 +84,7 @@
   </div>
   <div class="controls">
     <label>Hledat <input type="text" id="search" placeholder="název…"></label>
+    <label title="Kolik chaosů máš na nákup vstupů — recepty dražší se skryjí">Mám chaosů <input type="number" id="budget" min="0" step="1" placeholder="bez limitu"></label>
     <label>Min. zisk <input type="number" id="minProfit" step="1" placeholder="c"></label>
     <label><input type="checkbox" id="onlyReliable"> jen spolehlivé</label>
     <label>Řadit
@@ -103,6 +104,7 @@
 <script>
 const CACHE_TTL = 60 * 60 * 1000;
 const OVERRIDES_KEY = 'poe1-uniq:overrides';
+const BUDGET_KEY = 'poe1-uniq:budget';
 const SKIP_LEAGUES = new Set(['Standard', 'Hardcore', 'Ruthless', 'Hardcore Ruthless', 'SSF Standard', 'SSF Hardcore']);
 const TIER_TEXT = { green: 'spolehlivé', orange: 'méně nabídek', red: 'nespolehlivé' };
 const FLAG_TEXT = { variants: 'víc variant', approx: 'přibližně', missing: 'chybí cena', short: 'málo nabídek' };
@@ -205,11 +207,14 @@ function render() {
   const minRaw = $('minProfit').value;
   const min = minRaw === '' ? null : Number(minRaw);
   const onlyReliable = $('onlyReliable').checked;
+  const budgetRaw = $('budget').value;
+  const budget = budgetRaw === '' || !(Number(budgetRaw) >= 0) ? null : Number(budgetRaw);
   let rows = recipesDoc.recipes.map(r => ({ r, ev: Calc.evaluateRecipe(r, payload.data, overrides) }));
   rows = rows.filter(({ r, ev }) => {
     if (q && ![r.result.name, ...r.inputs.map(i => i.name || i.label)].some(n => n.toLowerCase().includes(q))) return false;
     if (min != null && Number.isFinite(min) && !(ev.profit != null && ev.profit >= min)) return false;
     if (onlyReliable && !(ev.complete && ev.tier === 'green')) return false;
+    if (!Calc.withinBudget(ev, budget)) return false;
     return true;
   });
   const sort = $('sort').value;
@@ -257,7 +262,7 @@ async function loadPrices() {
     const j = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(j.error || `HTTP ${res.status}`);
     payload = j;
-    blockedUntil = j.timestamp + CACHE_TTL;
+    blockedUntil = j.timestamp + (j.ttl || CACHE_TTL);
     if (j.stale) showBanner(`poe.ninja teď neodpovídá — zobrazuji starší ceny. (${j.errors.join('; ')})`);
     else if (j.errors.length) showBanner(`Některé kategorie se nepodařilo načíst: ${j.errors.join('; ')}`);
     if (!Object.keys(j.data.prices).length) showBanner(`Pro ligu „${league}“ nemá poe.ninja žádné ceny. Zkontroluj název ligy.`, true);
@@ -295,7 +300,9 @@ async function init() {
 $('loadBtn').addEventListener('click', loadPrices);
 $('league').addEventListener('input', updateButton);
 $('league').addEventListener('keydown', e => { if (e.key === 'Enter' && !$('loadBtn').disabled) loadPrices(); });
-for (const id of ['search', 'minProfit', 'onlyReliable', 'sort']) $(id).addEventListener(id === 'sort' || id === 'onlyReliable' ? 'change' : 'input', render);
+$('budget').value = localStorage.getItem(BUDGET_KEY) || '';
+$('budget').addEventListener('input', () => { try { localStorage.setItem(BUDGET_KEY, $('budget').value); } catch (e) { /* private mode */ } });
+for (const id of ['search', 'budget', 'minProfit', 'onlyReliable', 'sort']) $(id).addEventListener(id === 'sort' || id === 'onlyReliable' ? 'change' : 'input', render);
 setInterval(() => { updateButton(); updateStatus(); }, 30000);
 init();
 </script>

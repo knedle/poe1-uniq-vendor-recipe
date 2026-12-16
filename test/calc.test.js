@@ -123,3 +123,11 @@ test('evaluateRecipe empty league', () => {
   assert.strictEqual(e.profit, null);
   assert.strictEqual(e.profitDiv, null);
 });
+
+test('withinBudget', () => {
+  assert.strictEqual(Calc.withinBudget({ cost: 150 }, null), true);
+  assert.strictEqual(Calc.withinBudget({ cost: 150 }, 150), true);
+  assert.strictEqual(Calc.withinBudget({ cost: 150.5 }, 150), false);
+  assert.strictEqual(Calc.withinBudget({ cost: null }, 1000), false);
+  assert.strictEqual(Calc.withinBudget({ cost: null }, null), true);
+});
